@@ -620,12 +620,6 @@ Add helpers to switch between themes.
   (interactive)
   (load-theme 'modus-vivendi t)
   (set-frame-parameter nil 'ns-appearance 'dark))
-
-(defun tv/load-crap-monitor-settings ()
-  "Settings that are readable with substandard monitors."
-  (interactive)
-  (load-theme 'ef-day t)
-  (fontaine-set-preset 'large))
 #+end_src
 
 ** Miscellaneous configuration
