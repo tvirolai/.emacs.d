@@ -3891,53 +3891,9 @@ Jump around directories quickly. From [[https://karthinks.com/software/jumping-d
                      (completing-read "cd: " eshell-dirs)))))))
 #+end_src
 
-*** Eat
-
-Trying the eat terminal emulator. It's used under the hood by at least [[Docker][Docker]].
-
-#+begin_src emacs-lisp :tangle yes
-(use-package eat
-  :defer t
-  :config
-  (keymap-set eat-semi-char-mode-map "M-o" #'other-window)
-  (keymap-set eat-semi-char-mode-map "M-O" #'tv/prev-window)
-  (evil-set-initial-state 'eat-mode 'emacs))
-#+end_src
-
-*** Shell
-
-#+begin_src emacs-lisp :tangle yes
-(use-package shell
-  :defer t
-  :ensure nil
-  :config
-  (evil-set-initial-state 'shell-mode 'emacs))
-#+end_src
-
-*** Vterm
-
-#+begin_src emacs-lisp :tangle yes
-(use-package vterm
-  :hook ((vterm-mode . mode-line-invisible-mode)
-         (vterm-mode . (lambda ()
-                         (setq-local global-hl-line-mode nil))))
-  :defer t
-  :bind (:map vterm-mode-map
-              ("C-M-l" . 'next-buffer)
-              ("C-M-h" . 'previous-buffer))
-  :custom
-  (vterm-send-key "<escape>")
-  (vterm-max-scrollback 100000)
-  :config
-  (evil-set-initial-state 'vterm-mode 'emacs)
-  (evil-set-initial-state 'term-mode 'emacs)
-  (setq vterm-shell "/bin/zsh")
-  (setq vterm-kill-buffer-on-exit t)
-  (setq vterm-max-scrollback 100000)
-  (setq vterm-keymap-exceptions nil))
-#+end_src
-
 *** Ghostel
+
+Ghostel is the main terminal emulator currently.
 
 #+begin_src emacs-lisp :tangle yes
 (use-package ghostel
