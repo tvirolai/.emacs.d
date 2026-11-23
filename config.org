@@ -3909,6 +3909,31 @@ Ghostel is the main terminal emulator currently.
   (evil-set-initial-state 'ghostel-mode 'emacs))
 #+end_src
 
+Access the shell's history in Ghostel.
+
+#+begin_src emacs-lisp :tangle yes
+(use-package consult-ghostel
+  :hook (after-init . consult-ghostel-mode)
+  :bind (("C-x m" . consult-ghostel)
+         :map project-prefix-map
+         ("m" . consult-ghostel-project)
+         :map ghostel-semi-char-mode-map
+         ("C-c h" . consult-ghostel-history)))
+#+end_src
+
+*** Eat
+
+I'm not really using Eat, but it's used under the hood by at least [[Docker][Docker]].
+
+#+begin_src emacs-lisp :tangle yes
+(use-package eat
+  :defer t
+  :config
+  (keymap-set eat-semi-char-mode-map "M-o" #'other-window)
+  (keymap-set eat-semi-char-mode-map "M-O" #'tv/prev-window)
+  (evil-set-initial-state 'eat-mode 'emacs))
+#+end_src
+
 *** dwim-shell-command
 
 The [[https://github.com/xenodium/dwim-shell-command][dwim-shell-command]] package has a large number of useful commands as well as nice facilities for writing your own.
