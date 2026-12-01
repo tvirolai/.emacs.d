@@ -4723,7 +4723,7 @@ I do not want to setup any notifications for mail.
         '(("unread" . notmuch-search-unread-face)
           ("flag" . italic)))
   (setq notmuch-show-empty-saved-searches t)
-  (setq notmuch-fcc-dirs "sent +sent +new -unread")
+  (setq notmuch-fcc-dirs "sent +sent +new -unread -inbox")
   (setq notmuch-saved-searches
         `((:name "all unread (inbox)"
                  :query "tag:unread and tag:inbox"
@@ -4927,6 +4927,11 @@ that and instead tries to complete against dictionary entries."
   (setq mail-user-agent 'message-user-agent
         message-mail-user-agent t) ; use `mail-user-agent'
   (setq mail-header-separator "--text follows this line--")
+  ;; Keep Message recovery files outside the mail tree indexed by Notmuch.
+  (setq message-auto-save-directory
+        (expand-file-name "var/message-drafts/" user-emacs-directory))
+  (with-file-modes #o700
+    (make-directory message-auto-save-directory t))
   (setq message-elide-ellipsis "\n> [... %l lines elided]\n")
   (setq compose-mail-user-agent-warnings nil)
   (setq message-citation-line-function #'message-insert-formatted-citation-line)
