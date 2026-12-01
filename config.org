@@ -3760,6 +3760,8 @@ Use /bin/sh for subprocesses.
 
 *** Eshell
 
+Eshell is a lightweight shell that's nicely integrated with the rest of Emacs.
+
 #+begin_src emacs-lisp :tangle yes
 (use-package eshell
   :after quotient
@@ -3875,7 +3877,7 @@ Jump around directories quickly. From [[https://karthinks.com/software/jumping-d
 
 *** Ghostel
 
-Ghostel is the main terminal emulator currently.
+A full-featured terminal emulator.
 
 #+begin_src emacs-lisp :tangle yes
 (use-package ghostel
@@ -4575,9 +4577,7 @@ Disable images.
   (url-privacy-level '(email cookies lastloc))
   (shr-folding-mode t)
   :config
-  (setq eww-auto-rename-buffer 'url)
-  ;; browse-url-browser-function 'eww-browse-url
-  )
+  (setq eww-auto-rename-buffer 'url))
 #+end_src
 
 *** SHR
