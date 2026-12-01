@@ -1273,6 +1273,8 @@ From [[https://github.com/LionyxML/emacs-solo][Emacs Solo]].
 (use-package magit
   :defer t
   :after git-gutter
+  :custom
+  (git-commit-use-local-message-ring t)
   :config
   (evil-define-key 'normal magit-status-mode-map
     "q" #'tv/mu-magit-kill-buffers))
@@ -1628,7 +1630,7 @@ Config adapted from [[https://www.rahuljuliato.com/posts/eslint-on-emacs][Rahul 
     (setq-local lsp-eslint-auto-fix-on-save nil)
     (prettier-js-mode 1))
   ;; Use LSP for completion.
-  (corfu-mode -1))
+  )
 #+end_src
 
 Since the =lsp-eslint-auto-fix-on-save= variable doesn't seem to have any effect, this is a workaround to achieving the same thing.
@@ -2250,7 +2252,7 @@ Remember where we were in the minibuffer.
   :config
   (setq savehist-additional-variables
         ;; search entries
-        '() ;;'(search-ring regexp-search-ring kill-ring)
+        '(magit-repository-local-cache) ;;'(search-ring regexp-search-ring kill-ring)
         ;; save every minute
         savehist-autosave-interval 60
         ;; keep the home clean
