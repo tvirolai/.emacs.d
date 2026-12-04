@@ -537,7 +537,7 @@ Configure fonts using Fontaine.
 #+begin_src emacs-lisp :tangle yes
 (setq default-height
       (if work-laptop-p
-          160
+          170
         140))
 
 (use-package fontaine
@@ -560,11 +560,15 @@ Configure fonts using Fontaine.
           (regular-minus
            :default-height 130)
           (t
-           :default-family "JetBrains Mono"
+           ;; :default-family "VT323"
+           ;; :default-family "IBM Plex Mono"
+           ;; :default-family "Roboto Mono"
+           :default-family "Iosevka Term Semibold"
+           ;; :default-family "Fira Code"
            :default-height ,default-height
 
-           :fixed-pitch-family "JetBrains Mono"
-           :fixed-pitch-family "JetBrains Mono"
+           :fixed-pitch-family "Iosevka Term Semibold"
+           :fixed-pitch-family "Iosevka Term Semibold"
            :fixed-pitch-height 180
            :fixed-pitch-serif-height 1.2
 
@@ -3893,6 +3897,8 @@ A full-featured terminal emulator.
               ("C-M-l" . 'next-buffer)
               ("C-M-h" . 'previous-buffer))
   :config
+  ;; When using ls, make directories lighter blue.
+  (set-face-attribute 'ghostel-color-blue nil :foreground "#87afff")
   (evil-set-initial-state 'ghostel-mode 'emacs))
 #+end_src
 
