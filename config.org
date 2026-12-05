@@ -109,7 +109,8 @@ Configure path.
     (require 'exec-path-from-shell)
     (dolist (var '("SSH_AUTH_SOCK" "SSH_AGENT_PID" "GPG_AGENT_INFO"
                    "LANG" "LC_CTYPE" "JAVA_HOME" "MAVEN_OPTS"
-                   "KAPSI_PASS" "OPENAI_API_KEY" "PROTON_PASS" "NVM_DIR"
+                   "KAPSI_PASS" "OPENAI_API_KEY" "NVM_DIR"
+                   "PROTON_BRIDGE_PASS"
                    "UV_INDEX_ARTIFACTORY_USERNAME" "UV_INDEX_ARTIFACTORY_PASSWORD"))
       (add-to-list 'exec-path-from-shell-variables var))
     (exec-path-from-shell-initialize)))
@@ -553,6 +554,9 @@ Configure fonts using Fontaine.
           (regular) ; like this it uses all the fallback values and is named `regular'
           (large
            :default-height 200)
+          (retro
+           :default-family "VT323"
+           :default-height 220)
           (presentation
            :default-height 180)
           (jumbo
@@ -560,20 +564,9 @@ Configure fonts using Fontaine.
           (regular-minus
            :default-height 130)
           (t
-           ;; :default-family "VT323"
-           ;; :default-family "IBM Plex Mono"
-           ;; :default-family "Roboto Mono"
            :default-family "Iosevka Term Semibold"
            ;; :default-family "Fira Code"
-           :default-height ,default-height
-
-           :fixed-pitch-family "Iosevka Term Semibold"
-           :fixed-pitch-family "Iosevka Term Semibold"
-           :fixed-pitch-height 180
-           :fixed-pitch-serif-height 1.2
-
-           :variable-pitch-family "IBM Plex Sans"
-           :variable-pitch-height 150))))
+           :default-height ,default-height))))
 #+end_src
 
 ** Themes
@@ -594,7 +587,8 @@ Choose theme. Ensure that the customizations are done after loading the theme.
 (defun gui-setup ()
   "Setup the GUI appearance."
   (when (display-graphic-p)
-    (load-theme 'modus-vivendi)))
+    ;; (load-theme 'modus-vivendi)
+    (load-theme 'green-phosphor t)))
 
 (defun add-italics (&optional theme no-confirm no-enable)
   "Set some face attributes after loading a THEME."
@@ -1044,13 +1038,10 @@ Bind a comfortable global key combination for =other-window= as =C-x o= is too l
 ;; See: https://xenodium.com/focus-windows-across-emacs-frames
 (define-key tv-overrides-mode-map (kbd "M-o") #'next-window-any-frame)
 (define-key tv-overrides-mode-map (kbd "M-O") #'tv/prev-window)
-(define-key tv-overrides-mode-map (kbd "M-å") #'delete-window)
+;; (define-key tv-overrides-mode-map (kbd "M-å") #'delete-window)
+(define-key tv-overrides-mode-map (kbd "M-å") #'ace-delete-window)
 
 (tv-overrides-mode 1)
-;; (global-set-key (kbd "M-o") #'ace-window)
-;; (global-set-key (kbd "M-O") #'tv/prev-window)
-;; (global-set-key (kbd "M-O") #'other-window)
-;; (global-set-key (kbd "M-å") #'delete-window)
 #+end_src
 
 Prevent the "Text is read only" message when pressing backspace in minibuffer ([[https://emacs.stackexchange.com/questions/66589/how-to-prevent-text-is-read-only-when-in-minibuffer?newreg=e978077fa67744548d4395e6d7a973b5][source]]).
@@ -4642,7 +4633,7 @@ SyncState *
 IMAPAccount proton
 Host 127.0.0.1
 User my-proton-account@pm.me
-PassCmd "echo $PROTON_PASS"
+PassCmd "echo $PROTON_BRIDGE_PASS"
 Port 1143
 TLSType STARTTLS
 TLSVersions +1.2
