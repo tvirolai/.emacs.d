@@ -1,5 +1,5 @@
 #+title:   Emacs configuration
-#+STARTUP: showall
+#+STARTUP: show2levels
 
 * Introduction
 
@@ -566,7 +566,14 @@ Configure fonts using Fontaine.
           (t
            :default-family "Iosevka Term Semibold"
            ;; :default-family "Fira Code"
-           :default-height ,default-height))))
+           :default-height ,default-height
+           :fixed-pitch-family "Iosevka Term Semibold"
+           :fixed-pitch-family "Iosevka Term Semibold"
+           :fixed-pitch-height 180
+           :fixed-pitch-serif-height 1.2
+
+           :variable-pitch-family "IBM Plex Sans"
+           :variable-pitch-height 150))))
 #+end_src
 
 ** Themes
@@ -577,6 +584,16 @@ Add a teletype green theme for extra nerdery.
 
 #+begin_src emacs-lisp :tangle yes
 (use-package green-phosphor-theme)
+#+end_src
+
+*** Green Phosphor CRT theme
+
+An even greener retro teletype theme.
+
+#+begin_src emacs-lisp :tangle yes
+(use-package green-phosphor-crt-theme
+  :vc (:url "https://github.com/tvirolai/green-phosphor-crt-theme"
+            :rev :newest))
 #+end_src
 
 *** Theme switching
@@ -756,8 +773,9 @@ Use indent-bars in programming modes.
 Rainbow mode shows color codes as well as some other values (like the value `red' in CSS) in color.
 
 #+begin_src emacs-lisp :tangle yes
-(use-package rainbow-mode
-  :hook (prog-mode . rainbow-mode))
+;; Doesn't play well with the current colorscheme.
+;; (use-package rainbow-mode
+;;   :hook (prog-mode . rainbow-mode))
 #+end_src
 
 ** Rainbow delimiters-mode
@@ -2931,7 +2949,9 @@ Show information about the file under editing.
   ;; Disable the underscore-to-subscript thing.
   (org-pretty-entities t)
   (org-log-done 'time)
-  (org-startup-folded 'showeverything)
+  ;; This is important. The default value is 'showeverything, which forces
+  ;; everything to be unfolded, discarding per-subtree properties etc.
+  (org-startup-folded 'showall)
   (org-log-into-drawer t)
   (org-clock-into-drawer t)
   (org-use-sub-superscripts "{}")
