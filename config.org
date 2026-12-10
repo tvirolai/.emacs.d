@@ -5050,12 +5050,6 @@ that and instead tries to complete against dictionary entries."
         slack-render-image-p nil
         slack-buffer-emojify nil)
   (slack-register-team
-   :name "HY"
-   :token (password-store-get "HY-Slack-token")
-   :cookie (password-store-get "HY-Slack-cookie")
-   :full-and-display-names t
-   :subscribed-channels '(opa-eduviewer opa-tech))
-  (slack-register-team
    :name "Rebase"
    :token (password-store-get "Rebase-Slack-token")
    :cookie (password-store-get "Rebase-Slack-cookie")
