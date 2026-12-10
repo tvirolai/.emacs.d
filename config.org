@@ -3199,7 +3199,8 @@ Show information about the file under editing.
              ((string= state "DONE") (org-todo "TODO"))))))))
 
   (evil-define-key 'normal org-mode-map
-    (kbd "RET") #'tv/org-todo-toggle-or-open-link))
+    (kbd "RET") #'tv/org-todo-toggle-or-open-link
+    (kbd "C-M-<return>") #'org-insert-subheading))
 #+end_src
 
 Open multiple links at once.
