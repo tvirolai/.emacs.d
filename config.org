@@ -269,11 +269,16 @@ Allow recursive minibuffers, i.e. using minibuffer inside minibuffer. This is us
 (setq enable-recursive-minibuffers t)
 #+end_src
 
+#+begin_src emacs-lisp :tangle yes
+(setq truncate-string-ellipsis "...")
+#+end_src
+
 ** Performance and compilation
 
 #+begin_src emacs-lisp :tangle yes
 (setq native-comp-jit-compilation nil)
 (setq package-native-compile t)
+(setq compilation-ask-about-save nil)
 #+end_src
 
 ** UTF-8
@@ -563,10 +568,15 @@ Configure fonts using Fontaine.
            :default-height 260)
           (regular-minus
            :default-height 130)
+          (iosevka
+           :default-family "Iosevka Term")
+          (IBM
+           :default-family "IBM Plex Mono")
+          (aporetic
+           :default-family "Aporetic Sans Mono")
           (t
-           :default-family "Iosevka Term Semibold"
-           ;; :default-family "Fira Code"
-           :default-height ,default-height
+           :default-family "Fira Code"
+           :default-height 160
            :fixed-pitch-family "Iosevka Term Semibold"
            :fixed-pitch-family "Iosevka Term Semibold"
            :fixed-pitch-height 180
@@ -1031,7 +1041,7 @@ A handful of must-have keybindings for me.
 (evil-define-key 'normal 'global (kbd "å") 'consult-yank-pop)
 (evil-define-key 'normal 'global (kbd "Å") 'consult-org-heading)
 (evil-define-key 'normal 'global (kbd "M-ö") 'evil-end-of-line) ;; $ is too unwieldy on a Scandinavian keyboard
-(evil-define-key 'normal 'global (kbd "¨") 'evil-search-forward)
+(evil-define-key 'normal 'global (kbd "¨") 'swiper-isearch)
 (evil-define-key 'normal 'global (kbd "C-u") 'evil-scroll-up)
 (evil-define-key 'normal 'global (kbd "DEL") 'paredit-splice-sexp)
 (evil-define-key 'normal 'global (kbd "´") 'kill-buffer)
@@ -2925,6 +2935,16 @@ Show information about the file under editing.
   :bind (("C-c f" . 'file-info-show)))
 #+end_src
 
+** Reading
+
+#+begin_src emacs-lisp :tangle yes
+(defun tv/read ()
+  "Settings that enchance readability"
+  (interactive)
+  (visual-line-mode t)
+  (visual-fill-column-mode t))
+#+end_src
+
 * Notes, tasks, and writing
 
 ** Org mode
@@ -4530,7 +4550,6 @@ A Youtube radio player.
   :vc (:url "https://github.com/xenodium/ytr" :rev :newest)
   :commands (ytr))
 #+end_src
-
 
 ** Elfeed
 
