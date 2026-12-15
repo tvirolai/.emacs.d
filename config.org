@@ -2522,6 +2522,18 @@ Select options from lists of candidates with a preview.
   :bind (("C-s" . avy-goto-char-timer)))
 #+end_src
 
+*** Ivy
+
+Configure the ivy completion mechanism powering the Counsel family of functions.
+
+#+begin_src emacs-lisp :tangle yes
+(use-package ivy
+  :custom
+  (ivy-wrap t)
+  ;; This is necessary for the web query implementation below to work.
+  (ivy-use-selectable-prompt t))
+#+end_src
+
 *** Isearch
 
 #+begin_src emacs-lisp :tangle yes
@@ -2584,6 +2596,14 @@ Select options from lists of candidates with a preview.
                  (window-parameters (mode-line-format . none)))))
 #+end_src
 
+*** Swiper
+
+#+begin_src emacs-lisp :tangle yes
+(use-package swiper
+  :custom
+  (swiper-goto-start-of-match t))
+#+end_src
+
 ** Re-builder
 
 Use regular regex syntax, not the =read= syntax which is the default.
@@ -2593,8 +2613,6 @@ Use regular regex syntax, not the =read= syntax which is the default.
 #+end_src
 
 ** Query the web
-
-*** Custom implementation
 
 Query the web /using EWW/. After writing this, I've found out that there's this thing called =counsel-search=. And =webjump=, which is built-in.
 
@@ -2609,14 +2627,6 @@ Query the web /using EWW/. After writing this, I've found out that there's this 
       (push query query-history)
       (eww (concat "https://html.duckduckgo.com/html?q="
                    (string-replace " " "+" query))))))
-#+end_src
-
-*** counsel-search
-
-Set this to enable firing random queries instead of just selecting from the suggested alternatives. This performs the query using the default browser.
-
-#+begin_src emacs-lisp :tangle yes
-(setq ivy-use-selectable-prompt t)
 #+end_src
 
 ** multi-occur
