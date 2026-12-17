@@ -4657,8 +4657,8 @@ My =.mbsyncrc= config file looks like this:
 #+begin_src
 IMAPAccount kapsi
 Host mail.kapsi.fi
-User my-username
-PassCmd "echo $KAPSI_PASS"
+User tvirolai
+PassCmd "/opt/homebrew/bin/pass show Kapsi"
 Port 993
 TLSType IMAPS
 
@@ -4681,8 +4681,8 @@ SyncState *
 
 IMAPAccount proton
 Host 127.0.0.1
-User my-proton-account@pm.me
-PassCmd "echo $PROTON_BRIDGE_PASS"
+User tuomo.virolainen@pm.me
+PassCmd "/opt/homebrew/bin/pass show proton_bridge_pass"
 Port 1143
 TLSType STARTTLS
 TLSVersions +1.2
@@ -4713,21 +4713,49 @@ As to the =.authinfo.gpg= that stores the credentials for sending mail, it looks
 machine mail.kapsi.fi port 587 login my-username password my-password
 #+end_src
 
-To automate fetching and indexing new mail, I've set up a cron job that runs at a five-minute interval:
+To automate fetching and indexing new mail, I've set up a launchd agent (on a Mac here) to run on a one-minute interval like this:
 
-#+begin_src bash
-,*/5 * * * * . $HOME/check-mail.sh
+#+begin_src xml :tangle no
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>local.mail-sync</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>/Users/tuomo.virolainen/bin/sync-mail</string>
+    </array>
+
+    <key>StartInterval</key>
+    <integer>60</integer>
+</dict>
+</plist>
 #+end_src
 
-Here the =check-mail.sh= script looks like this.
+If the LaunchAgent needs to be edited, the changed can be reloaded like this:
 
-#+begin_src bash
+#+begin_src bash :tangle no
+plist="$HOME/Library/LaunchAgents/local.mail-sync.plist"
+domain="gui/$(id -u)"
+service="$domain/local.mail-sync"
+
+plutil -lint "$plist" &&
+  launchctl bootout "$service" &&
+  launchctl bootstrap "$domain" "$plist"
+#+end_src
+
+The =sync-mail= script looks like this.
+
+#+begin_src bash :tangle no
 #!/bin/zsh
 source $HOME/.zprofile
+export PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 /opt/homebrew/bin/mbsync -a && /opt/homebrew/bin/notmuch new
 #+end_src
-
-The idea with the setup is to get the secrets exported into shell variables in =.zprofile= in use for the cron job.
 
 I do not want to setup any notifications for mail.
 
