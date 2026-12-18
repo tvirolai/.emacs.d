@@ -4646,7 +4646,7 @@ Disable images.
 
 *** Introduction
 
-Trying out this email thing and see how it works out. For now I've copied/modified the config from [[https://github.com/protesilaos/dotfiles/blob/master/emacs/.emacs.d/prot-emacs-modules/prot-emacs-email.el][Prot]], I'll be tweaking it to my own liking if I can get my head around it.
+I use Emacs for personal mail. I've copied/modified the base config from [[https://github.com/protesilaos/dotfiles/blob/master/emacs/.emacs.d/prot-emacs-modules/prot-emacs-email.el][Prot]], which shows. I'll be modifying that to my own liking in time.
 
 Anyway, the thing with email in Emacs is that it can't really fetch or send mail. Instead, it calls command-line utilities, which need to be configured properly, to do the heavy lifting. Emacs is used for what it does best - editing, searching and managing text.
 
@@ -4707,7 +4707,7 @@ Expunge Far
 SyncState *
 #+end_src
 
-As to the =.authinfo.gpg= that stores the credentials for sending mail, it looks like this (after decryption):
+The credentials for sending  mail as stored in =.authinfo.gpg=. It looks like this (after decryption):
 
 #+begin_src
 machine mail.kapsi.fi port 587 login my-username password my-password
@@ -4736,7 +4736,7 @@ To automate fetching and indexing new mail, I've set up a launchd agent (on a Ma
 </plist>
 #+end_src
 
-If the LaunchAgent needs to be edited, the changed can be reloaded like this:
+If the LaunchAgent needs to be edited, it can be reloaded after changes like this:
 
 #+begin_src bash :tangle no
 plist="$HOME/Library/LaunchAgents/local.mail-sync.plist"
@@ -4757,31 +4757,35 @@ export PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 /opt/homebrew/bin/mbsync -a && /opt/homebrew/bin/notmuch new
 #+end_src
 
-I do not want to setup any notifications for mail.
+I do not want any notifications for mail, so I haven't set up any.
 
 *** Config
 
-#+begin_src emacs-lisp :tangle yes
-(use-package notmuch
-  :defer t
-  :commands (notmuch notmuch-mua-new-mail))
+**** Notmuch
 
-;;;; General UI
+#+begin_src emacs-lisp :tangle yes
+(defun notmuch-sync-email ()
+  "Manually sync new mail from server and refresh database."
+  (interactive)
+  (async-shell-command "mbsync -a && notmuch new")
+  (notmuch-refresh-all-buffers))
+
 (use-package notmuch
+  ;; Deferred loading and entry points
   :defer t
+  :commands (notmuch notmuch-mua-new-mail)
+
   :config
+  ;; General UI
   (setq notmuch-show-logo nil
         notmuch-column-control 1.0
         notmuch-hello-auto-refresh t
         notmuch-hello-recent-searches-max 20
         notmuch-hello-thousands-separator ""
         notmuch-hello-sections '(notmuch-hello-insert-saved-searches)
-        notmuch-show-all-tags-list t))
+        notmuch-show-all-tags-list t)
 
-;;;; Search
-(use-package notmuch
-  :defer t
-  :config
+  ;; Search
   (setq notmuch-search-oldest-first nil)
   (setq notmuch-search-result-format
         '(("date" . "%12s  ")
@@ -4825,12 +4829,9 @@ I do not want to setup any notifications for mail.
           (:name "inbox"
                  :query "tag:inbox"
                  :sort-order newest-first
-                 :key ,(kbd "i")))))
+                 :key ,(kbd "i"))))
 
-;;;; Tags
-(use-package notmuch
-  :defer t
-  :config
+  ;; Tags
   (setq notmuch-archive-tags nil
         notmuch-message-replied-tags '("+replied")
         notmuch-message-forwarded-tags '("+forwarded")
@@ -4838,25 +4839,17 @@ I do not want to setup any notifications for mail.
         notmuch-draft-tags '("+draft")
         notmuch-draft-folder "drafts"
         notmuch-draft-save-plaintext 'ask)
-  (setq notmuch-tag-formats
-        '(("unread" (propertize tag 'face 'notmuch-tag-unread))
-          ("flag" (propertize tag 'face 'notmuch-tag-flagged)
-           (concat tag "🚩")))
-        notmuch-tag-deleted-formats
-        '(("unread" (notmuch-apply-face bare-tag 'notmuch-tag-deleted)
-           (concat "👁️‍🗨️" tag))
-          (".*" (notmuch-apply-face tag 'notmuch-tag-deleted)
-           (concat "🚫" tag)))
-        notmuch-tag-added-formats
-        '(("del" (notmuch-apply-face tag 'notmuch-tag-added)
-           (concat "💥" tag))
-          (".*" (notmuch-apply-face tag 'notmuch-tag-added)
-           (concat "🏷️" tag)))))
+  ;; (setq notmuch-tag-formats
+  ;;       '(("unread" (propertize tag 'face 'notmuch-tag-unread))
+  ;;         ("flag" (propertize tag 'face 'notmuch-tag-flagged) tag))
+  ;;       notmuch-tag-deleted-formats
+  ;;       '(("unread" (notmuch-apply-face bare-tag 'notmuch-tag-deleted) tag)
+  ;;         (".*" (notmuch-apply-face tag 'notmuch-tag-deleted) tag))
+  ;;       notmuch-tag-added-formats
+  ;;       '(("del" (notmuch-apply-face tag 'notmuch-tag-added) tag)
+  ;;         (".*" (notmuch-apply-face tag 'notmuch-tag-added) tag)))
 
-;;;; Email composition
-(use-package notmuch
-  :defer t
-  :config
+  ;; Email composition
   (setq notmuch-mua-compose-in 'current-window)
   (setq notmuch-mua-hidden-headers nil)
   (setq notmuch-address-command 'internal)
@@ -4891,12 +4884,9 @@ that and instead tries to complete against dictionary entries."
                      (lookup-key global-map "\t")
                      'indent-relative)))))
 
-  (advice-add #'message-tab :override #'prot-notmuch-message-tab))
+  (advice-add #'message-tab :override #'prot-notmuch-message-tab)
 
-;;;; Reading messages
-(use-package notmuch
-  :defer t
-  :config
+  ;; Reading messages
   (setq notmuch-show-relative-dates t)
   (setq notmuch-show-all-multipart/alternative-parts nil)
   (setq notmuch-show-indent-messages-width 0)
@@ -4906,22 +4896,16 @@ that and instead tries to complete against dictionary entries."
   (setq notmuch-wash-wrap-lines-length 120)
   (setq notmuch-unthreaded-show-out nil)
   (setq notmuch-message-headers '("To" "Cc" "Subject" "Date"))
-  (setq notmuch-message-headers-visible t))
+  (setq notmuch-message-headers-visible t)
 
-(defun notmuch-sync-email ()
-  "Manually sync new mail from server and refresh database."
-  (interactive)
-  (async-shell-command "mbsync -a && notmuch new")
-  (notmuch-refresh-all-buffers))
+  ;; Remove default hooks
+  (remove-hook 'notmuch-show-hook #'notmuch-show-turn-on-visual-line-mode)
+  (remove-hook 'notmuch-search-hook #'notmuch-hl-line-mode) ; Check my `lin' package
 
-;;;; Hooks and key bindings
-(use-package notmuch
+  ;; Hooks and key bindings
   :hook
   (notmuch-mua-send . notmuch-mua-attachment-check) ; also see `notmuch-mua-attachment-regexp'
   (notmuch-show . (lambda () (setq-local header-line-format nil)))
-  :config
-  (remove-hook 'notmuch-show-hook #'notmuch-show-turn-on-visual-line-mode)
-  (remove-hook 'notmuch-search-hook #'notmuch-hl-line-mode) ; Check my `lin' package
   :bind
   (:map global-map
         ("C-x m" . notmuch-mua-new-mail) ; override `compose-mail'
@@ -4938,31 +4922,6 @@ that and instead tries to complete against dictionary entries."
         ("C-<tab>" . nil)
         ("§" . notmuch-sync-email)))
 
-;;; My own tweaks for notmuch (prot-notmuch.el)
-(use-package prot-notmuch
-  :ensure nil
-  :after notmuch
-  :bind
-  (:map notmuch-search-mode-map
-        ("D" . prot-notmuch-search-delete-thread)
-        ("S" . prot-notmuch-search-spam-thread)
-        ("g" . prot-notmuch-refresh-buffer)
-        :map notmuch-show-mode-map
-        ("D" . prot-notmuch-show-delete-message)
-        ("S" . prot-notmuch-show-spam-message)
-        :map notmuch-show-stash-map
-        ("S" . prot-notmuch-stash-sourcehut-link))
-  :config
-  ;; Those are for the actions that are available after pressing 'k'
-  ;; (`notmuch-tag-jump').  For direct actions, refer to the key
-  ;; bindings below.
-  (setq notmuch-tagging-keys
-        `((,(kbd "d") prot-notmuch-mark-delete-tags "💥 Mark for deletion")
-          (,(kbd "f") prot-notmuch-mark-flag-tags "🚩 Flag as important")
-          (,(kbd "s") prot-notmuch-mark-spam-tags "🔥 Mark as spam")
-          (,(kbd "r") ("-unread") "👁️‍🗨️ Mark as read")
-          (,(kbd "u") ("+unread") "🗨️ Mark as unread"))))
-
 ;;; Glue code for notmuch and org-link (ol-notmuch.el)
 (use-package ol-notmuch
   :after notmuch)
@@ -4972,9 +4931,7 @@ that and instead tries to complete against dictionary entries."
   :ensure nil
   :defer t
   :config
-  (setq auth-sources '("~/.authinfo.gpg")
-        user-full-name "Tuomo Virolainen"
-        user-mail-address "tuomo.virolainen@kapsi.fi"))
+  (setq auth-sources '("~/.authinfo.gpg")))
 
 ;;;; Encryption settings (`mm-encode' and `mml-sec')
 (use-package mm-encode
@@ -4992,12 +4949,18 @@ that and instead tries to complete against dictionary entries."
         mml-secure-openpgp-sign-with-sender t
         mml-secure-smime-encrypt-to-self t
         mml-secure-smime-sign-with-sender t))
+#+end_src
 
-;;;; Message composition (`message')
+**** Message
 
+Message composition.
+
+#+begin_src emacs-lisp :tangle yes
 (use-package message
   :ensure nil
   :defer t
+  :custom
+  (message-fill-column nil)
   :hook
   (message-setup . message-sort-headers)
   :config
@@ -5027,15 +4990,17 @@ that and instead tries to complete against dictionary entries."
   :after message
   :hook
   (dired-mode . turn-on-gnus-dired-mode))
+#+end_src
 
-;;;; `sendmail' (mail transfer agent)
+**** Smptmail
+
+#+begin_src emacs-lisp :tangle yes
 (use-package smtpmail
   :ensure nil
   :after message
   :config
   (setq send-mail-function #'smtpmail-send-it
         message-send-mail-function #'smtpmail-send-it
-        user-mail-address "tuomo.virolainen@kapsi.fi"
 
         smtpmail-smtp-server "mail.kapsi.fi"
         smtpmail-smtp-user "tvirolai"
