@@ -1248,8 +1248,7 @@ When doing lots of base64 encoding and decoding, it's more ergonomical to proces
 #+end_src
 
 ** Compilation
-
-From [[https://github.com/LionyxML/emacs-solo][Emacs Solo]].
+*** General compilation settings
 
 #+begin_src emacs-lisp :tangle yes
 (use-package compile
@@ -1258,13 +1257,22 @@ From [[https://github.com/LionyxML/emacs-solo][Emacs Solo]].
   (compilation-always-kill t)
   (compilation-scroll-output t)
   (ansi-color-for-compilation-mode t)
+  (comint-inhibit-carriage-motion nil)
   :config
-  ;; Not ideal, but I do not want this polluting the mode-line
-  (defun emacs-solo/ignore-compilation-status (&rest _)
-    (setq compilation-in-progress nil))
-  (advice-add 'compilation-start :after #'emacs-solo/ignore-compilation-status)
-
+  (add-to-list 'compilation-environment "FORCE_COLOR=1")
   (add-hook 'compilation-filter-hook #'ansi-color-compilation-filter))
+#+end_src
+
+*** Fancy-compilation
+
+Enhance the appearance of ~compile~ buffers.
+
+#+begin_src emacs-lisp :tangle yes
+(use-package fancy-compilation
+  :ensure t
+  :after compile
+  :config
+  (fancy-compilation-mode 1))
 #+end_src
 
 ** Version control
@@ -4194,32 +4202,6 @@ Make a script automatically executable on save.
 #+begin_src emacs-lisp :tangle yes
 (add-hook 'after-save-hook
           #'executable-make-buffer-file-executable-if-script-p)
-#+end_src
-
-** Compile
-*** General compilation settings
-
-#+begin_src emacs-lisp :tangle yes
-(use-package compile
-  :ensure nil
-  :config
-  (setq compilation-scroll-output t
-        compilation-max-output-line-length nil
-        comint-inhibit-carriage-motion nil)
-
-  (add-to-list 'compilation-environment "FORCE_COLOR=1"))
-#+end_src
-
-*** Fancy-compilation
-
-Enhance the appearance of ~compile~ buffers.
-
-#+begin_src emacs-lisp :tangle yes
-(use-package fancy-compilation
-  :ensure t
-  :after compile
-  :config
-  (fancy-compilation-mode 1))
 #+end_src
 
 * Applications
