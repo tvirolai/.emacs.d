@@ -4196,6 +4196,32 @@ Make a script automatically executable on save.
           #'executable-make-buffer-file-executable-if-script-p)
 #+end_src
 
+** Compile
+*** General compilation settings
+
+#+begin_src emacs-lisp :tangle yes
+(use-package compile
+  :ensure nil
+  :config
+  (setq compilation-scroll-output t
+        compilation-max-output-line-length nil
+        comint-inhibit-carriage-motion nil)
+
+  (add-to-list 'compilation-environment "FORCE_COLOR=1"))
+#+end_src
+
+*** Fancy-compilation
+
+Enhance the appearance of ~compile~ buffers.
+
+#+begin_src emacs-lisp :tangle yes
+(use-package fancy-compilation
+  :ensure t
+  :after compile
+  :config
+  (fancy-compilation-mode 1))
+#+end_src
+
 * Applications
 ** AI
 
