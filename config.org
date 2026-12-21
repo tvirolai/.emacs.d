@@ -4238,13 +4238,14 @@ Let's try whether this could be useful. Gptel is a light-weight LLM client suppo
   :ensure-system-package
   ;; Add agent installation configs here
   ((claude . "brew install claude-code")
-   (claude-code-acp . "npm install -g @zed-industries/claude-code-acp"))
+   (claude-agent-acp . "npm install -g @agentclientprotocol/claude-agent-acp"))
   :custom
   (agent-shell-transcript-file-path-function #'agent-shell-transcript-path-fn)
+  (agent-shell-session-restore-verbosity 'full)
   :config
   (setq agent-shell-openai-authentication
         (agent-shell-openai-make-authentication :login t))
-  (defun agent-shell-welcome-message (config)
+  (defun agent-shell-welcome-message (_config)
     (quotient-generate-excerpt 'eshell)))
 
 (defun agent-shell-transcript-path-fn ()
