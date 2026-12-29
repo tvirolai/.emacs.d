@@ -281,6 +281,15 @@ Allow recursive minibuffers, i.e. using minibuffer inside minibuffer. This is us
 (setq compilation-ask-about-save nil)
 #+end_src
 
+** Replacing :emacs32:
+
+In ~replace.el~, show match and the replacement incrementally when running ~query-replace-regexp~ and typing the query.
+
+#+begin_src emacs-lisp :tangle yes
+(when (version<= "32.0.50" emacs-version)
+  (setopt query-replace-show-preview 'both))
+#+end_src
+
 ** UTF-8
 
 UTF-8 should be preferred everywhere.
@@ -674,7 +683,7 @@ No lockfiles.
 #+end_src
 
 #+begin_src emacs-lisp :tangle yes
-(setq global-visual-line-mode nil)
+(setq global-visual-line-mode t)
 (global-visual-wrap-prefix-mode t)
 #+end_src
 
@@ -3082,7 +3091,7 @@ Show information about the file under editing.
            :kill-buffer t
            :jump-to-captured t)
           ("j" "Journelly" entry
-           (file "/Users/tuomo.virolainen/org/pixel/Journelly.org")
+           (file "/Users/tuomo.virolainen/org/pixel/muistiinpanot.org")
            "* [%<%Y-%m-%d %a %H:%M>] @ -%i\n%?"
            :prepend t)
           ("w" "Työaika" entry
@@ -3095,8 +3104,8 @@ Show information about the file under editing.
 |---------+--------+------|
 |         |        |      |
 
-,** TODO Kirjattu Wärtsilän Jiraan
-,** TODO Kirjattu Timesheetiin
+** TODO Kirjattu Wärtsilän Jiraan
+** TODO Kirjattu Timesheetiin
 "
            :prepend t
            :empty-lines 1)
