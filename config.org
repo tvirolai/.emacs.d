@@ -1074,8 +1074,8 @@ Bind a comfortable global key combination for =other-window= as =C-x o= is too l
 ;; See: https://xenodium.com/focus-windows-across-emacs-frames
 (define-key tv-overrides-mode-map (kbd "M-o") #'next-window-any-frame)
 (define-key tv-overrides-mode-map (kbd "M-O") #'tv/prev-window)
-;; (define-key tv-overrides-mode-map (kbd "M-å") #'delete-window)
-(define-key tv-overrides-mode-map (kbd "M-å") #'ace-delete-window)
+(define-key tv-overrides-mode-map (kbd "M-å") #'delete-window)
+(define-key tv-overrides-mode-map (kbd "M-Å") #'ace-delete-window)
 
 (tv-overrides-mode 1)
 #+end_src
@@ -3104,8 +3104,8 @@ Show information about the file under editing.
 |---------+--------+------|
 |         |        |      |
 
-** TODO Kirjattu Wärtsilän Jiraan
-** TODO Kirjattu Timesheetiin
+,** TODO Kirjattu Wärtsilän Jiraan
+,** TODO Kirjattu Timesheetiin
 "
            :prepend t
            :empty-lines 1)
@@ -5156,7 +5156,7 @@ Trying this. Source: https://erichlf.github.io/blog/2020/09/09/how-to-setup-emac
            (url (concat jira-base-url parsed-ticket)))
       (progn
         (push parsed-ticket visited-jira-issues)
-        (browse-url url)))))
+        (browse-url-default-macosx-browser url)))))
 #+end_src
 
 ** Tetris
